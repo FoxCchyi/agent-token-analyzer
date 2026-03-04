@@ -1,0 +1,131 @@
+[
+  {
+    "breakdown": {},
+    "completion_tokens": 0,
+    "cost_usd": 0.0,
+    "duration_ms": 0.116,
+    "ended_at": "2026-03-03T17:28:32.012926+00:00",
+    "error_data": null,
+    "id": "0d9dec86-1229-49a9-bf48-091716c28fe7",
+    "input_data": {
+      "goal": "Explain the SDK and compute a rough token cost."
+    },
+    "output_data": {
+      "final_answer": "Planned next step: summarize the trace SDK and estimate cost using the tool outputs for prompt: Summarize the tracing SDK using the collected tool results."
+    },
+    "parent_id": null,
+    "prompt_tokens": 0,
+    "started_at": "2026-03-03T17:28:32.012021+00:00",
+    "status": "ok",
+    "type": "agent_run"
+  },
+  {
+    "breakdown": {},
+    "completion_tokens": 0,
+    "cost_usd": 0.0,
+    "duration_ms": 0.005,
+    "ended_at": "2026-03-03T17:28:32.012836+00:00",
+    "error_data": null,
+    "id": "b76ce566-2689-448e-85e6-8e20676c8767",
+    "input_data": {
+      "arguments": {
+        "query": "trace recorder helpers"
+      },
+      "tool_name": "search_docs"
+    },
+    "output_data": [
+      "agent_trace.py records spans",
+      "recording.py exposes helper functions"
+    ],
+    "parent_id": "0d9dec86-1229-49a9-bf48-091716c28fe7",
+    "prompt_tokens": 0,
+    "started_at": "2026-03-03T17:28:32.012830+00:00",
+    "status": "ok",
+    "type": "tool"
+  },
+  {
+    "breakdown": {},
+    "completion_tokens": 0,
+    "cost_usd": 0.0,
+    "duration_ms": 0.003,
+    "ended_at": "2026-03-03T17:28:32.012855+00:00",
+    "error_data": null,
+    "id": "664f2686-9cbd-4cd9-bef9-37287c1932cf",
+    "input_data": {
+      "arguments": {
+        "path": "sdk/agent_trace.py"
+      },
+      "tool_name": "read_file"
+    },
+    "output_data": "Span.to_dict returns the serialized payload.",
+    "parent_id": "0d9dec86-1229-49a9-bf48-091716c28fe7",
+    "prompt_tokens": 0,
+    "started_at": "2026-03-03T17:28:32.012851+00:00",
+    "status": "ok",
+    "type": "tool"
+  },
+  {
+    "breakdown": {},
+    "completion_tokens": 0,
+    "cost_usd": 0.0,
+    "duration_ms": 0.003,
+    "ended_at": "2026-03-03T17:28:32.012869+00:00",
+    "error_data": null,
+    "id": "7b9613d2-98c9-4c27-95b1-aad691903116",
+    "input_data": {
+      "arguments": {
+        "completion_tokens": 64,
+        "prompt_tokens": 220
+      },
+      "tool_name": "calculate_cost"
+    },
+    "output_data": 0.000568,
+    "parent_id": "0d9dec86-1229-49a9-bf48-091716c28fe7",
+    "prompt_tokens": 0,
+    "started_at": "2026-03-03T17:28:32.012866+00:00",
+    "status": "ok",
+    "type": "tool"
+  },
+  {
+    "breakdown": {
+      "history": {
+        "tokens": 30
+      },
+      "system": {
+        "tokens": 40
+      },
+      "tool_observation": {
+        "tokens": 90
+      },
+      "user": {
+        "tokens": 60
+      }
+    },
+    "completion_tokens": 64,
+    "cost_usd": 0.0016,
+    "duration_ms": 0.023,
+    "ended_at": "2026-03-03T17:28:32.012921+00:00",
+    "error_data": null,
+    "id": "3c7b4c4c-4591-4988-952a-7c8372188faa",
+    "input_data": {
+      "args": [],
+      "kwargs": {
+        "prompt": "Summarize the tracing SDK using the collected tool results.",
+        "tool_outputs": {
+          "calculate_cost": 0.000568,
+          "read_file": "Span.to_dict returns the serialized payload.",
+          "search_docs": [
+            "agent_trace.py records spans",
+            "recording.py exposes helper functions"
+          ]
+        }
+      }
+    },
+    "output_data": "Planned next step: summarize the trace SDK and estimate cost using the tool outputs for prompt: Summarize the tracing SDK using the collected tool results.",
+    "parent_id": "0d9dec86-1229-49a9-bf48-091716c28fe7",
+    "prompt_tokens": 220,
+    "started_at": "2026-03-03T17:28:32.012898+00:00",
+    "status": "ok",
+    "type": "llm"
+  }
+]
